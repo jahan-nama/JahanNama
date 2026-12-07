@@ -1,3 +1,4 @@
+
 name: Deploy JahanNama
 
 on:
@@ -12,7 +13,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  group: "pages"
   cancel-in-progress: true
 
 jobs:
@@ -20,10 +21,11 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Setup Pages
@@ -32,10 +34,10 @@ jobs:
       - name: Extract JahanNama
         run: |
           mkdir -p dist
-          unzip -o "JahanNama_Test_v20_2.zip" -d dist
+          unzip -o "JahanNama22_2.zip" -d dist
           test -f dist/index.html || find dist -name index.html -print -quit | grep -q .
 
-      - name: Upload site
+      - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist
