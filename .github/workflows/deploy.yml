@@ -33,7 +33,7 @@ jobs:
       - name: Extract JahanNama
         run: |
           mkdir -p dist
-          unzip -o "JahanNama_22.30_Final(2).zip" -d dist
+          unzip -o "JahanNama_22.30_Final(2)(1).zip" -d dist
           test -f dist/index.html || find dist -name index.html -print -quit | grep -q .
 
       - name: Upload artifact
